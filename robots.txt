@@ -3,4 +3,4 @@ Allow: /
 Disallow: /tests/
 
 # 배포 후 실제 도메인으로 바꿔 주세요 (예: https://전기요금계산기.pages.dev 또는 구입한 도메인)
-Sitemap: https://kth7911.github.io/power-calc/sitemap.xml
+Sitemap: https://kth7911.github.io/mygit/sitemap.xml
