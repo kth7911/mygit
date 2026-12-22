@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>전력·전류·차단기 용량 계산기 | kW ↔ A ↔ kVA 변환 (단상·3상) — 전기요금 계산소</title>
+  <meta name="description" content="전력·전류·차단기 용량 변환 계산기. 단상 220V·3상 380V, kW ↔ A ↔ VA/kVA 변환, 역률(PF) 조절, 부하전류에 맞는 표준 차단기 정격과 차단기별 최대 부하 참고표를 제공합니다. PLC·제어반 문의 DMT 연결.">
+  <meta name="theme-color" content="#1657d8">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://kth7911.github.io/power-calc/power.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="전기요금 계산소">
+  <meta property="og:locale" content="ko_KR">
+  <meta property="og:title" content="전력·전류·차단기 용량 계산기 | kW ↔ A ↔ kVA 변환">
+  <meta property="og:description" content="단상·3상, kW ↔ A ↔ kVA 변환과 역률 조절, 권장 차단기 정격 참고. 전기요금 계산소 무료 계산기.">
+  <meta property="og:url" content="https://kth7911.github.io/power-calc/power.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="assets/style.css">
+  <!-- ===== Google AdSense 로더 (애드센스 승인 후 주석 해제 · 각 페이지에 1회) =====
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+  -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "전력·전류·차단기 용량 계산기 — 전기요금 계산소",
+    "url": "https://kth7911.github.io/power-calc/power.html",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "inLanguage": "ko-KR",
+    "description": "단상/3상 전력·전류·피상전력(kVA) 변환과 역률 조절, 표준 차단기 정격 참고 계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="전기요금 계산소 홈">
+      <span class="brand-mark" aria-hidden="true">⚡</span>
+      <span class="brand-text">
+        <strong>전기요금 계산소</strong>
+        <small>한전 주택용 요금·전력 계산기</small>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html">전기요금</a>
+      <a href="appliance.html">가전제품</a>
+      <a href="power.html" aria-current="page">전력·차단기</a>
+      <a href="about.html">소개</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-hero compact">
+    <div class="container">
+      <p class="eyebrow">🔌 단상 · 3상 · 역률 · 차단기</p>
+      <h1>전력·전류·차단기 용량 계산기</h1>
+      <p class="lead">단상(220V)과 3상(380V)에서 <strong>kW ↔ A ↔ VA/kVA</strong>를 서로 변환하고, 역률(PF)에 따른 <strong>권장 차단기 정격</strong>을 참고용으로 알려 드립니다. 제어반·분전반 설계 전에 빠르게 감을 잡아 보세요.</p>
+      <div class="hero-badges">
+        <span class="pill pill-blue">단상 220V · 3상 380V</span>
+        <span class="pill pill-green">역률 0.5~1.0 조절</span>
+        <span class="pill">표준 차단기 정격 참고</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <section class="calc-layout" aria-label="전력·전류·차단기 용량 계산기">
+      <div class="panel">
+        <div class="panel-head">
+          <h2 class="panel-title">전원 조건 입력</h2>
+          <p class="panel-sub">아는 값 하나만 넣으면 나머지 값을 자동으로 계산합니다. 입력 기준을 바꾸면 입력한 숫자는 새 단위의 값으로 다시 해석됩니다.</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="pwPhaseLabel">전원 방식</span>
+          <div class="segmented" role="group" aria-labelledby="pwPhaseLabel" id="pwPhase">
+            <button type="button" data-value="single" aria-pressed="true">단상 (220V)</button>
+            <button type="button" data-value="three" aria-pressed="false">3상 (380V)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="pwVoltage">전압 (V)</label>
+          <div class="input-with-unit">
+            <input type="number" id="pwVoltage" inputmode="decimal" min="1" max="100000" step="1" value="220" autocomplete="off">
+            <span class="unit">V</span>
+          </div>
+          <p class="hint">단상은 상전압(220V), 3상은 선간전압(380V)을 넣으세요. 일반 가정·상가 단상은 220V, 공장·큰 상가 3상은 380V입니다.</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="pwModeLabel">입력 기준</span>
+          <div class="segmented segmented-3" role="group" aria-labelledby="pwModeLabel" id="pwMode">
+            <button type="button" data-value="kw" aria-pressed="true">전력 (kW)</button>
+            <button type="button" data-value="kva" aria-pressed="false">피상전력 (kVA)</button>
+            <button type="button" data-value="a" aria-pressed="false">전류 (A)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="pwValue"><span id="pwValueLabel">전력</span></label>
+          <div class="input-with-unit">
+            <input type="number" id="pwValue" inputmode="decimal" min="0" step="0.1" value="2" autocomplete="off">
+            <span class="unit" id="pwValueUnit">kW</span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="pwPf">역률 (PF)</label>
+          <div style="display:flex;align-items:center;gap:12px">
+            <input type="range" id="pwPf" min="0.5" max="1" step="0.01" value="1" style="flex:1">
+            <strong id="pwPfVal" style="min-width:46px;text-align:right;font-size:18px">1.00</strong>
+          </div>
+          <div class="chips" id="pwPfChips" aria-label="역률 빠른 설정">
+            <button type="button" class="chip" data-pf="1">1.0 (히터·전열)</button>
+            <button type="button" class="chip" data-pf="0.9">0.9</button>
+            <button type="button" class="chip" data-pf="0.85">0.85 (모터)</button>
+            <button type="button" class="chip" data-pf="0.8">0.8</button>
+          </div>
+          <p class="hint">피상전력(VA)과 유효전력(W)의 비율이에요. 저항성 부하(히터·전열기구)는 <strong>1.0</strong>, 모터·펌프·에어컨은 보통 <strong>0.8~0.9</strong>입니다.</p>
+        </div>
+
+        <div class="field">
+          <span class="field-label">예시로 빠르게 채우기</span>
+          <div class="chips" id="pwExamples"></div>
+        </div>
+      </div>
+
+      <div class="panel result-panel" aria-live="polite">
+        <div class="result-hero">
+          <div class="result-top">
+            <span class="result-label">부하전류 (I)</span>
+            <span class="tier-badge tier-1">권장 차단기 참고</span>
+          </div>
+          <div class="result-amount"><span id="pwAmps">9.1</span><span class="result-unit">A</span></div>
+          <p class="result-meta" id="pwBreakerSub">부하전류 × 1.25 = 11.4 A 이상 → 표준 정격 15 A</p>
+          <p class="result-next" id="pwFormula"></p>
+        </div>
+
+        <div class="tile-grid">
+          <div class="tile main">
+            <div class="t-label">유효전력 (P)</div>
+            <div class="t-value"><span id="pwKw">2.00</span><small>kW</small></div>
+            <div class="t-sub">실제 일로 바뀌는 전력</div>
+          </div>
+          <div class="tile main">
+            <div class="t-label">피상전력 (S)</div>
+            <div class="t-value"><span id="pwKva">2.00</span><small>kVA</small></div>
+            <div class="t-sub">계약·변압기 용량의 기준</div>
+          </div>
+          <div class="tile">
+            <div class="t-label">권장 차단기 정격</div>
+            <div class="t-value"><span id="pwBreaker">15 A</span></div>
+            <div class="t-sub">부하전류 × 1.25 이상 표준 정격</div>
+          </div>
+          <div class="tile">
+            <div class="t-label">설계 전류 (×1.25)</div>
+            <div class="t-value"><span id="pwDesignAmps">11.4</span><small>A</small></div>
+            <div class="t-sub">연속부하 80% 기준 여유</div>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">차단기 정격별 최대 부하 참고표</h3>
+        <p class="hint" id="pwTableHead" style="margin-top:-4px;margin-bottom:8px">단상 220V · 역률 1.00 기준 (연속부하 80%)</p>
+        <div class="table-wrap">
+          <table class="data-table" aria-label="차단기 정격별 최대 연속 부하 참고표">
+            <thead>
+              <tr>
+                <th scope="col">차단기 정격</th>
+                <th scope="col">연속 권장 전류 (80%)</th>
+                <th scope="col">최대 유효전력</th>
+              </tr>
+            </thead>
+            <tbody id="pwTableBody"></tbody>
+          </table>
+        </div>
+        <p class="tiny-note">※ 권장 차단기는 <strong>부하전류 × 1.25</strong>(연속부하 80% 기준) 이상이 되는 표준 정격을 고른 참고값입니다. 실제 차단기·전선 굵기·누전차단기 선정은 모터 기동전류, 주위온도, 배선 거리, 내선규정(KEC)에 따라 달라지므로 반드시 자격을 갖춘 전기 기술자에게 확인해 주세요.</p>
+      </div>
+    </section>
+
+    <!-- DMT B2B 문의 안내 자리 -->
+    <section class="b2b-card" aria-labelledby="b2bTitle">
+      <div>
+        <h3 id="b2bTitle">PLC·제어반·분전반 제작·수리 문의 — DMT(디엠티)</h3>
+        <p>용량 계산은 참고용이에요. 모터 기동, 배선, 차단기·계전기 선정이 필요한 현장은 산업 자동화·제어 전문 DMT로 문의해 주세요. (제어반 설계·제작, 설비 유지보수, 스마트팜 전력 제어)</p>
+      </div>
+      <a class="btn" href="mailto:thkim@dmtsolution.co.kr?subject=%5B%EC%A0%84%EB%A0%A5%2F%EC%A0%9C%EC%96%B4%EB%B0%98%20%EB%AC%B8%EC%9D%98%5D">DMT에 이메일 문의 →</a>
+    </section>
+
+    <!-- ===== AdSense 광고 슬롯 ① =====
+          승인 후 주석을 풀고 data-ad-slot 값을 실제 값으로 바꾸세요. (로더는 <head> 주석 해제)
+          <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="5555555555" data-ad-format="auto" data-full-width-responsive="true"></ins>
+          <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+    -->
+    <div class="ad-slot" aria-hidden="true" data-ad-position="after-result">
+      <strong>AD · 광고 자리</strong>
+      <span>Google AdSense 승인 후 이 영역에 반응형 배너가 표시됩니다</span>
+    </div>
+
+    <!-- 쿠팡 파트너스 맞춤 추천 자리 -->
+    <section class="affiliate" aria-labelledby="cpTitle">
+      <h2 id="cpTitle">🛒 전기 측정·점검에 도움이 되는 아이템</h2>
+      <p class="affiliate-desc">전류·전압·전력을 직접 확인할 때 쓰는 계측 장비를 모았어요. 측정 전에는 계측기 정격과 안전등급을 꼭 확인하세요.</p>
+      <div class="affiliate-grid">
+        <div class="affiliate-card" data-coupang-keyword="디지털 클램프미터">
+          <span class="ac-icon" aria-hidden="true">🧰</span>
+          <span class="ac-name">디지털 클램프미터</span>
+          <span class="ac-desc">선을 끊지 않고 전류를 비접촉으로 측정해요.</span>
+          <span class="ac-state">쿠팡 링크 연결 예정</span>
+        </div>
+        <div class="affiliate-card" data-coupang-keyword="멀티테스터기">
+          <span class="ac-icon" aria-hidden="true">📐</span>
+          <span class="ac-name">디지털 멀티테스터기</span>
+          <span class="ac-desc">전압·저항·도통을 확인하는 기본 테스터기.</span>
+          <span class="ac-state">쿠팡 링크 연결 예정</span>
+        </div>
+        <div class="affiliate-card" data-coupang-keyword="콘솔형 전력측정기">
+          <span class="ac-icon" aria-hidden="true">🔌</span>
+          <span class="ac-name">콘솔형 전력측정기</span>
+          <span class="ac-desc">콘센트에 꽂아 W·kWh·역률을 바로 확인해요.</span>
+          <span class="ac-state">쿠팡 링크 연결 예정</span>
+        </div>
+        <div class="affiliate-card" data-coupang-keyword="비접촉 검전기">
+          <span class="ac-icon" aria-hidden="true">⚡</span>
+          <span class="ac-name">비접촉 검전기</span>
+          <span class="ac-desc">작업 전 활선 여부를 안전하게 확인할 수 있어요.</span>
+          <span class="ac-state">쿠팡 링크 연결 예정</span>
+        </div>
+      </div>
+      <p class="affiliate-disclosure">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다. 제품 가격·재고는 쿠팡에서 직접 확인해 주세요.</p>
+    </section>
+
+    <div class="content">
+      <section class="prose" aria-labelledby="pwFormulaTitle">
+        <h2 id="pwFormulaTitle">전력·전류·피상전력 변환 공식</h2>
+        <div class="table-wrap">
+          <table class="data-table">
+            <caption class="sr-only">단상과 3상의 전력·전류 변환 공식</caption>
+            <thead>
+              <tr>
+                <th scope="col">구분</th>
+                <th scope="col">단상 (220V)</th>
+                <th scope="col">3상 (380V)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>유효전력 P (kW)</td>
+                <td>V × I × PF ÷ 1,000</td>
+                <td>√3 × V × I × PF ÷ 1,000</td>
+              </tr>
+              <tr>
+                <td>피상전력 S (kVA)</td>
+                <td>V × I ÷ 1,000</td>
+                <td>√3 × V × I ÷ 1,000</td>
+              </tr>
+              <tr>
+                <td>전류 I (A)</td>
+                <td>P × 1,000 ÷ (V × PF)</td>
+                <td>P × 1,000 ÷ (√3 × V × PF)</td>
+              </tr>
+              <tr>
+                <td>역률 관계</td>
+                <td colspan="2">kW = kVA × PF · kVA = kW ÷ PF (PF = 유효전력 ÷ 피상전력)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout">
+          <strong>예시: 3상 380V · 5kW · 역률 0.85</strong><br>
+          전류 I = 5,000 ÷ (√3 × 380 × 0.85) ≈ <strong>8.9A</strong>, 피상전력 S = 5 ÷ 0.85 ≈ 5.88kVA, 부하전류 × 1.25 ≈ 11.2A → 표준 정격 <strong>15A</strong> 이상.
+        </div>
+        <h3>단상과 3상은 뭐가 다른가요?</h3>
+        <p>단상은 선 2가닥(활선·중성선)으로 220V를 공급하고, 3상은 선 3가닥으로 380V를 공급합니다. 같은 전류(예: 30A)라도 단상 220V는 약 5.9kW(역률 0.9), 3상 380V는 약 17.8kW로 <strong>약 3배의 전력</strong>을 보낼 수 있어요. 그래서 큰 모터·큰 부하가 있는 공장·상가는 3상을 씁니다.</p>
+        <h3>역률(PF)이 낮으면 왜 손해인가요?</h3>
+        <p>역률이 낮으면 같은 유효전력(kW)을 쓰는데도 전류가 커지고, 그만큼 전선·차단기·변압기 용량을 더 크게 잡아야 합니다. 모터·펌프·용접기처럼 역률이 낮은 부하는 콘덴서(역률 보상)를 붙이거나, 큰 공장은 한전의 역률 요금 제도를 확인해 보세요.</p>
+      </section>
+
+      <section class="prose" aria-labelledby="pwBreakTitle">
+        <h2 id="pwBreakTitle">차단기 정격은 이렇게 고릅니다</h2>
+        <ol class="steps">
+          <li><strong>부하전류 계산</strong> — 위 계산기에서 전원 방식·전압·전력(또는 전류)·역률을 넣어 부하전류(I)를 구합니다.</li>
+          <li><strong>여유율 1.25배</strong> — 연속부하 기준(차단기 정격의 80% 이하 사용)으로 I × 1.25를 계산합니다.</li>
+          <li><strong>표준 정격 선택</strong> — 15·20·30·40·50·63·75·100A 같은 표준 정격 중 1.25배 이상이 되는 가장 작은 값을 고릅니다.</li>
+          <li><strong>현장 조건 확인</strong> — 모터 기동전류(직입 기동은 정격의 6~8배), 전선 굵기와 허용전류, 주위온도, 누전차단기·과부하계전기 병행 여부를 확인합니다.</li>
+        </ol>
+        <div class="callout amber">
+          <strong>안전 안내</strong> — 이 계산기는 참고용입니다. 분전반·제어반 작업은 감전·화재 위험이 있으므로 반드시 <strong>차단기를 내리고 검전</strong>한 뒤, 자격을 갖춘 전기 기술자가 진행해야 합니다. 임의로 차단기 용량을 키우면 전선이 타거나 화재로 이어질 수 있어요.
+        </div>
+      </section>
+
+      <section class="prose" aria-labelledby="pwFaqTitle">
+        <h2 id="pwFaqTitle">전력·전류·차단기 자주 묻는 질문</h2>
+        <div class="faq-list">
+          <details>
+            <summary>1kW는 몇 A인가요?</summary>
+            <div class="faq-a">단상 220V·역률 1.0이면 1,000 ÷ 220 ≈ 4.55A입니다. 3상 380V·역률 0.85이면 1,000 ÷ (√3 × 380 × 0.85) ≈ 1.79A로 훨씬 작아요. 같은 kW라도 3상이 전류가 약 1/3 수준입니다.</div>
+          </details>
+          <details>
+            <summary>3상 380V 30A 차단기면 몇 kW까지 쓸 수 있나요?</summary>
+            <div class="faq-a">차단기 정격의 80%(24A)를 연속부하로 보고, 역률 0.9 기준으로 계산하면 약 14.2kW(√3 × 380 × 24 × 0.9 ÷ 1,000)입니다. 차단기 정격 전류 30A를 그대로 넣으면 약 17.8kW지만, 연속 사용은 80% 이내를 권장합니다.</div>
+          </details>
+          <details>
+            <summary>가정용 220V 20A 차단기면 최대 몇 kW인가요?</summary>
+            <div class="faq-a">20A의 80%인 16A를 연속부하로 보고, 역률 1.0이면 220 × 16 ÷ 1,000 = 3.52kW입니다. 에어컨·전기히터·인덕션을 동시에 쓰면 쉽게 넘을 수 있으니 회로를 나누어 쓰는 것이 안전합니다.</div>
+          </details>
+          <details>
+            <summary>모터가 있는데 차단기를 부하전류의 1.25배로만 잡아도 되나요?</summary>
+            <div class="faq-a">아니요. 모터는 기동할 때 정격의 6~8배 전류가 순간적으로 흐르므로, 기동 방식(직입·인버터·기동보상기)과 허용 기동시간을 함께 검토해야 합니다. 인버터를 쓰면 기동전류가 크게 줄어들어 차단기·전선을 작게 잡을 수 있습니다.</div>
+          </details>
+          <details>
+            <summary>역률을 1.0으로 놓고 계산해도 되나요?</summary>
+            <div class="faq-a">히터·전열기구처럼 저항성 부하는 역률이 거의 1.0이라 그대로 계산해도 됩니다. 모터·펌프·에어컨·용접기는 역률이 0.8~0.9 수준이므로 낮게 잡아야 실제 전류에 가깝습니다. 제품 라벨에 역률이 적혀 있으면 그 값을 넣으세요.</div>
+          </details>
+        </div>
+      </section>
+
+      <!-- ===== AdSense 광고 슬롯 ② =====
+            승인 후 주석을 풀고 data-ad-slot 값을 실제 값으로 바꾸세요.
+            <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="6666666666" data-ad-format="auto" data-full-width-responsive="true"></ins>
+            <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+      -->
+      <div class="ad-slot" aria-hidden="true" data-ad-position="end-of-content">
+        <strong>AD · 광고 자리</strong>
+        <span>본문 하단 배너 슬롯 (승인 후 적용)</span>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <strong>⚡ 전기요금 계산소</strong>
+      <p>한전 주택용 전기요금·누진세·가전제품·전력 변환 계산기를 무료로 제공합니다. 계산 결과는 참고용이며 실제 청구액은 한국전력 고지서를 확인해 주세요.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <h3>계산기</h3>
+        <a href="index.html">전기요금·누진세 계산기</a>
+        <a href="appliance.html">가전제품 전기요금 계산기</a>
+        <a href="power.html">전력·전류·차단기 계산기</a>
+      </div>
+      <div>
+        <h3>안내</h3>
+        <a href="about.html">사이트 소개</a>
+        <a href="privacy.html">개인정보처리방침</a>
+        <a href="contact.html">문의하기</a>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>요금 기준: 한국전력공사 전기공급약관 별표 1 · 기후환경요금 9.0원/kWh · 연료비조정단가 +5.0원/kWh(2026년 4분기) · 전력산업기반기금 2.7% · 기준 확인일 2026-12-23</p>
+    <p>© <span id="year">2026</span> 전기요금 계산소 · 쿠팡 파트너스 활동 시 일정액의 수수료를 제공받을 수 있습니다.</p>
+  </div>
+</footer>
+
+<script src="assets/calc-core.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/power.js"></script>
+</body>
+</html>
