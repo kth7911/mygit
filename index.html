@@ -164,13 +164,25 @@
           <p class="hint" id="seasonHint">하계(7~8월)는 누진 구간이 300 / 450 kWh로 넓어지고, 동계(12~2월)에는 1,000 kWh 초과분에 슈퍼유저 요금이 붙어요.</p>
         </div>
 
+        <details class="usage-guide">
+          <summary>우리 집 실제 사용량 확인하기</summary>
+          <p>주소만으로는 세대별 사용량을 조회할 수 없어요. 한전ON에서 본인인증 후 해당 주소의 계약을 선택하고, 요금 조회에서 원하는 달의 사용량을 확인하세요.</p>
+          <a class="btn" href="https://online.kepco.co.kr/" target="_blank" rel="noopener noreferrer">한전ON 열기 ↗ (새 창)</a>
+          <p>고객번호를 모르면 한전ON에서 ‘고객번호 찾기’를 검색하세요. 관리비에 전기요금이 포함된 아파트는 관리비 명세서의 세대 사용량을 확인하세요.</p>
+          <label for="usageLine">조회한 월 사용량 붙여넣기</label>
+          <p class="hint" id="usageHelp">주소와 고객번호는 빼고 사용량 한 줄만 넣어 주세요. 적용한 숫자는 이 브라우저에 저장됩니다.</p>
+          <input id="usageLine" type="text" autocomplete="off" spellcheck="false" aria-describedby="usageHelp" placeholder="예) 당월 사용량 327 kWh">
+          <button type="button" class="btn btn-primary" id="applyUsage" disabled>사용량 적용</button>
+          <span role="status" id="usageMessage"></span>
+        </details>
+
         <div class="field">
           <label class="field-label" for="billKwh">월 사용량 (kWh)</label>
           <div class="input-with-unit">
             <input type="number" id="billKwh" inputmode="numeric" min="0" max="10000" step="1" value="350" autocomplete="off">
             <span class="unit">kWh</span>
           </div>
-          <input type="range" id="billKwhRange" min="0" max="1500" step="5" value="350" aria-label="월 사용량 슬라이더">
+          <input type="range" id="billKwhRange" min="0" max="1500" step="1" value="350" aria-label="월 사용량 슬라이더">
           <div class="range-scale" aria-hidden="true"><span>0</span><span>500</span><span>1,000</span><span>1,500</span></div>
           <div class="chips" id="billPresets" aria-label="자주 쓰는 사용량 바로 넣기">
             <button type="button" class="chip" data-kwh="200">200 kWh</button>

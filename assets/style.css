@@ -399,6 +399,33 @@ main {
   color: var(--text-2);
 }
 
+.usage-guide {
+  margin: 18px 0;
+  padding: 14px;
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-line);
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.65;
+  word-break: keep-all;
+}
+.usage-guide summary {
+  color: var(--brand-dark);
+  font-weight: 700;
+  cursor: pointer;
+}
+.usage-guide p { margin: 10px 0; }
+.usage-guide label { font-weight: 700; }
+.usage-guide input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  font-size: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+}
+#usageMessage { display: block; color: var(--brand-dark); }
+
 .hint {
   margin-top: 7px;
   color: var(--muted);

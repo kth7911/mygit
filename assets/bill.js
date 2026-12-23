@@ -313,6 +313,40 @@
   bindGroup(els.typeGroup, "data-value", "type");
   bindGroup(els.seasonGroup, "data-value", "season");
 
+  var usageLine = document.getElementById("usageLine");
+  var applyUsage = document.getElementById("applyUsage");
+  var usageMessage = document.getElementById("usageMessage");
+
+  function readUsage() {
+    var line = usageLine.value.normalize("NFKC").trim();
+    var match = /^(?:(?:당월|이번\s*달|월)?\s*(?:전기|전력)?\s*사용(?:전력)?량\s*:?\s*)?(\d{1,5}|\d{1,2},\d{3})\s*(?:kwh)?$/i.exec(line);
+    if (!match) return null;
+    var value = Number(match[1].replace(",", ""));
+    return value <= 10000 ? value : null;
+  }
+
+  if (usageLine && applyUsage && usageMessage) {
+    usageLine.addEventListener("input", function () {
+      var value = readUsage();
+      applyUsage.disabled = value === null;
+      applyUsage.textContent = value === null ? "사용량 적용" : nf(value) + " kWh 적용";
+      usageMessage.textContent = value === null && usageLine.value.trim()
+        ? "0~10,000 kWh 범위의 정수 한 개만 입력해 주세요." : "";
+    });
+    applyUsage.addEventListener("click", function () {
+      var value = readUsage();
+      if (value === null) return;
+      state.kwh = value;
+      els.kwhInput.value = String(value);
+      render();
+      usageLine.value = "";
+      applyUsage.disabled = true;
+      applyUsage.textContent = "사용량 적용";
+      usageMessage.textContent = "사용량을 적용했어요. 조회한 달에 맞게 계절을 선택해 주세요.";
+      els.kwhInput.focus();
+    });
+  }
+
   if (els.kwhRange) {
     els.kwhRange.addEventListener("input", function () {
       state.kwh = Number(els.kwhRange.value);
